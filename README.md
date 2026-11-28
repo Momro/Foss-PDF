@@ -36,8 +36,8 @@ GitHub Actions (`.github/workflows/release.yml`):
 
 ```bash
 # versionName in app/build.gradle.kts an den Tag anpassen, dann:
-git tag v0.1.0
-git push origin v0.1.0
+git tag v1.0.1
+git push origin v1.0.1
 ```
 
 **Signiertes Release:** Sobald die folgenden 4 Repository-Secrets existieren
@@ -70,11 +70,13 @@ Bereits vorbereitet in diesem Repo:
 
 Vorgehen:
 
-1. Erstes Release taggen: `git tag v0.1.0 && git push origin v0.1.0` (muss zu `versionName` in `app/build.gradle.kts` passen; `UpdateCheckMode: Tags ^v[0-9.]+$` ignoriert die `test-*`-Tags)
-2. Fork von [gitlab.com/fdroid/fdroiddata](https://gitlab.com/fdroid/fdroiddata) erstellen, `fdroid/metadata.yml` als `metadata/dev.momro.fosspdf.yml` übernehmen (Commit-Hash des Tags eintragen), Merge Request mit Label „New App" öffnen
-3. F-Droid baut die App aus dem Source und signiert sie mit dem eigenen F-Droid-Key (unser Keystore ist nur für die GitHub-Releases). Nach dem Merge ist die App nach ca. 24–48 h im Katalog; Updates laufen danach automatisch über neue `v*`-Tags
+1. Erstes Release ist getaggt: `v1.0.0` (Commit `227d223dc0a24e238e16bcd2833f09ef787a4827`, versionName `1.0` / versionCode `9` in `app/build.gradle.kts`; `UpdateCheckMode: Tags ^v[0-9.]+$` ignoriert die `test-*`-Tags)
+2. Kostenlosen Account auf [gitlab.com](https://gitlab.com) anlegen, dann Fork von [gitlab.com/fdroid/fdroiddata](https://gitlab.com/fdroid/fdroiddata) erstellen
+3. Im Fork die Datei `metadata/dev.momro.fosspdf.yml` anlegen — Inhalt ist fertig vorbereitet in `fdroid/metadata.yml` dieses Repos (Commit-Hash des Tags bereits eingetragen)
+4. Merge Request gegen `fdroid/fdroiddata` öffnen und das Label „New App" setzen
+5. F-Droid baut die App aus dem Source und signiert sie mit dem eigenen F-Droid-Key (unser Keystore ist nur für die GitHub-Releases). Nach dem Merge ist die App nach ca. 24–48 h im Katalog; Updates laufen danach automatisch über neue `v*`-Tags
 
-Lokal prüfen: `pip install fdroidserver` → `fdroid lint metadata/dev.momro.fosspdf.yml` (die fdroiddata-CI prüft es beim MR ebenfalls).
+Lokal prüfen: `pip install fdroidserver` → `fdroid lint metadata/dev.momro.fosspdf.yml` (die fdroiddata-CI prüft und baut es beim MR ebenfalls automatisch).
 
 ## Lizenz
 

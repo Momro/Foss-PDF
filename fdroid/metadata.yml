@@ -1,29 +1,30 @@
-# Draft of the fdroiddata metadata file for F-Droid.
+# fdroiddata metadata file for F-Droid.
 # Submit as metadata/dev.momro.fosspdf.yml in a merge request to
 # https://gitlab.com/fdroid/fdroiddata (label: "New App").
-# Before the first submission, create tag v0.1.0 (must match versionName
-# in app/build.gradle.kts) and replace the commit with its full hash.
+# commit = full hash of tag v1.0.0 (must match versionName/versionCode
+# in app/build.gradle.kts at that commit).
 Categories:
   - Reading
 License: GPL-3.0-only
 AuthorName: Momro
 SourceCode: https://github.com/Momro/Foss-PDF
 IssueTracker: https://github.com/Momro/Foss-PDF/issues
+Changelog: https://github.com/Momro/Foss-PDF/releases
 AutoName: Foss PDF
 
 RepoType: git
 Repo: https://github.com/Momro/Foss-PDF.git
 
 Builds:
-  - versionName: 0.1.0
-    versionCode: 1
-    commit: v0.1.0
+  - versionName: 1.0
+    versionCode: 9
+    commit: 227d223dc0a24e238e16bcd2833f09ef787a4827
     gradle:
-      - release
+      - yes
 
 AutoUpdateMode: Version
 # only real releases (vX.Y.Z) are picked up, test-N tags are ignored
 UpdateCheckMode: Tags ^v[0-9.]+$
 
-CurrentVersion: 0.1.0
-CurrentVersionCode: 1
+CurrentVersion: 1.0
+CurrentVersionCode: 9
