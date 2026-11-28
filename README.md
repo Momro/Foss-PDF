@@ -1,4 +1,4 @@
-# Foss PDF
+# FOSS PDF
 
 Einfache Open-Source-PDF-Reader-App für Android (Kotlin + Jetpack Compose, PDFBox-Android / Apache-2.0).
 
@@ -52,7 +52,7 @@ Keystore lokal erzeugen (PKCS12, Android-signiertauglich):
 
 ```bash
 keytool -genkeypair -v -keystore release.p12 -storetype PKCS12 -alias fosspdf \
-  -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Foss PDF"
+  -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=FOSS PDF"
 base64 -w0 release.p12   # macOS: base64 -i release.p12
 ```
 

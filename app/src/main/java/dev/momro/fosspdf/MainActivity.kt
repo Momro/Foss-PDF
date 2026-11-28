@@ -127,7 +127,7 @@ private fun CrashScreen(report: String, onDismiss: () -> Unit) {
             .verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Text("Foss PDF ist abgestürzt:", style = MaterialTheme.typography.titleLarge)
+        Text("FOSS PDF ist abgestürzt:", style = MaterialTheme.typography.titleLarge)
         SelectionContainer {
             Text(report, fontFamily = FontFamily.Monospace, fontSize = 11.sp)
         }

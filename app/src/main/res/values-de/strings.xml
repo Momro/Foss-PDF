@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Foss PDF</string>
+    <string name="app_name">FOSS PDF</string>
     <string name="open_pdf">PDF öffnen</string>
     <string name="recently_opened">Zuletzt geöffnet</string>
     <string name="no_recent_files">Noch keine PDFs geöffnet</string>

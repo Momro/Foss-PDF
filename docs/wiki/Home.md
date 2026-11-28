@@ -1,7 +1,7 @@
-# Foss PDF – Wiki
+# FOSS PDF – Wiki
 
 Einfache Open-Source-PDF-Reader-App für Android (Kotlin + Jetpack Compose, Apache PDFBox-Android, GPL-3.0).
-Repo: https://github.com/Momro/Foss-PDF
+Repo: https://github.com/Momro/FOSS-PDF
 
 ## Inhalt
 
@@ -14,4 +14,4 @@ Repo: https://github.com/Momro/Foss-PDF
 - App-Start: `MainActivity` entscheidet anhand des Intents zwischen Home (`HomeScreen`) und Viewer (`PdfViewerScreen`).
 - PDFs rendern: PDFBox (`PDFRenderer.renderImage`) als Bitmap pro Seite; Seiten im `HorizontalPager`.
 - Text: pro Seite extrahierte, transparente selektierbare Textebene (`PdfTextLayer.kt`) + Auswahlmodus ohne Pager.
-- Releases: jeder Branch-Push → Pre-Release `test-<run>` mit `Foss-PDF.apk`; Tag `vX.Y.Z` → normaler Release.
+- Releases: jeder Branch-Push → Pre-Release `test-<run>` mit `FOSS-PDF.apk`; Tag `vX.Y.Z` → normaler Release.

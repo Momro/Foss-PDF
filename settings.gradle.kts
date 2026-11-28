@@ -12,5 +12,5 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = "Foss-PDF"
+rootProject.name = "FOSS-PDF"
 include(":app")

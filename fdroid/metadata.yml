@@ -7,13 +7,13 @@ Categories:
   - Reading
 License: GPL-3.0-only
 AuthorName: Momro
-SourceCode: https://github.com/Momro/Foss-PDF
-IssueTracker: https://github.com/Momro/Foss-PDF/issues
-Changelog: https://github.com/Momro/Foss-PDF/releases
-AutoName: Foss PDF
+SourceCode: https://github.com/Momro/FOSS-PDF
+IssueTracker: https://github.com/Momro/FOSS-PDF/issues
+Changelog: https://github.com/Momro/FOSS-PDF/releases
+AutoName: FOSS PDF
 
 RepoType: git
-Repo: https://github.com/Momro/Foss-PDF.git
+Repo: https://github.com/Momro/FOSS-PDF.git
 
 Builds:
   - versionName: 1.0

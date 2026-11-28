@@ -1,4 +1,4 @@
-Foss PDF ist ein einfacher, datenschutzfreundlicher Open-Source-PDF-Reader für Android.
+FOSS PDF ist ein einfacher, datenschutzfreundlicher Open-Source-PDF-Reader für Android.
 
 Funktionen:
 - PDFs über den System-Dateipicker öffnen, inkl. Liste der zuletzt geöffneten Dateien

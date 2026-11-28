@@ -20,7 +20,7 @@
 | `app/src/main/java/dev/momro/fosspdf/pdf/PdfTextLayer.kt` | Textextraktion pro Seite → Zeilen (`TextRun`), rein testbar via `buildTextRuns` (siehe `TextLayerTest`) |
 | `app/src/main/java/dev/momro/fosspdf/data/RecentRepository.kt` | DataStore für Zuletzt geöffnet |
 | `app/src/main/AndroidManifest.xml` | `MainActivity` mit `launchMode="singleTop"` und mehreren `VIEW`-Intent-Filtern (siehe Funktionen) |
-| `app/build.gradle.kts` | `versionName`/`versionCode`, APK-Ausgabe `Foss-PDF.apk`, F-Droid-konform (`dependenciesInfo` aus) |
+| `app/build.gradle.kts` | `versionName`/`versionCode`, APK-Ausgabe `FOSS-PDF.apk`, F-Droid-konform (`dependenciesInfo` aus) |
 | `.github/workflows/release.yml` | Build & Release (siehe Releases-und-CI) |
 
 ## Datenfluss

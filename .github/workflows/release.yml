@@ -66,10 +66,10 @@ jobs:
             sleep 30
           done
           [ "$build_ok" = "1" ] || exit 1
-          if [ ! -f "$APK_DIR/Foss-PDF.apk" ]; then
-            cp "$APK_DIR"/*.apk "$APK_DIR/Foss-PDF.apk"
+          if [ ! -f "$APK_DIR/FOSS-PDF.apk" ]; then
+            cp "$APK_DIR"/*.apk "$APK_DIR/FOSS-PDF.apk"
           fi
-          echo "APK_PATH=$APK_DIR/Foss-PDF.apk" >> "$GITHUB_ENV"
+          echo "APK_PATH=$APK_DIR/FOSS-PDF.apk" >> "$GITHUB_ENV"
 
       - name: Publish GitHub release
         uses: softprops/action-gh-release@v2
