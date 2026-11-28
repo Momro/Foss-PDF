@@ -1,8 +1,16 @@
 # FOSS PDF
 
-A simple, privacy-friendly open-source PDF reader for Android, built with Kotlin and Jetpack Compose (PDF rendering via PDFBox-Android, Apache-2.0).
+A simple, privacy-friendly open-source PDF reader for Android.
 
-The app requests no internet permission and uses no accounts, analytics, or tracking — it works fully offline.
+[![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue.svg)](LICENSE)
+[![CI](https://github.com/Momro/FOSS-PDF/actions/workflows/release.yml/badge.svg)](https://github.com/Momro/FOSS-PDF/actions)
+[![min Android](https://img.shields.io/badge/min%20Android-8.0%20(API%2026)-brightgreen.svg)]()
+
+## About
+
+FOSS PDF is a minimal PDF reader built with Kotlin and Jetpack Compose. It works fully offline: the app requests no internet permission and uses no accounts, analytics, or tracking. Documents are opened through the Android system file picker (Storage Access Framework) and only referenced by URI — nothing is uploaded anywhere. The "recently opened" list is stored locally on the device.
+
+The app UI is available in English and German (depending on the system language).
 
 ## Features
 
@@ -15,76 +23,29 @@ The app requests no internet permission and uses no accounts, analytics, or trac
 - Rename PDFs directly
 - The app version is shown in the home top bar
 
-The app UI is available in English and German (depending on the system language).
-
 ## Install
 
-Download the latest APK from the [Releases](https://github.com/Momro/FOSS-PDF/releases) page and install it. On first install after a test build, uninstall the old version once (test builds are signed with a different key).
+- **GitHub:** download the latest APK from the [Releases](https://github.com/Momro/FOSS-PDF/releases) page and install it. If you previously installed a test build, uninstall it once first (test builds use a different signing key).
+- **F-Droid:** a [Request for Packaging](https://gitlab.com/fdroid/rfp/-/work_items/4894) has been filed; once it is processed, the app will be available in the official F-Droid catalog and will receive automatic updates from there.
 
-The app is also being prepared for the official [F-Droid](https://f-droid.org) catalog (see below).
+## Tech stack
 
-## Development
+- Kotlin, Jetpack Compose (Material 3)
+- Android ViewModel/Lifecycle, DataStore Preferences (local "recently opened" list)
+- [PDFBox-Android](https://github.com/TomRoush/PdfBox-Android) (Apache-2.0) for page rendering and text extraction
+- minSdk 26 (Android 8.0), targetSdk 35; Gradle (Kotlin DSL), JDK 17 toolchain
 
-High-level documentation (architecture, feature notes, releases & CI) is drafted under `docs/wiki/` and mirrored into the GitHub wiki.
+## Repository structure
 
-### Local build
+- `app/` — the Android app module (source under `app/src/main/java/dev/momro/fosspdf/`)
+- `fastlane/metadata/android/` — store listing texts (EN/DE) and app icon, read by F-Droid from this repo
+- `fdroid/` — draft fdroiddata metadata for F-Droid
+- `.github/workflows/release.yml` — CI that builds the APK and publishes it as a GitHub release
+- `docs/wiki/` — architecture and CI notes
 
-Requires JDK 17.
+## Contributing
 
-```bash
-./gradlew :app:assembleDebug
-```
-
-## Releases (automatic on every push)
-
-GitHub Actions (`.github/workflows/release.yml`):
-
-- **Every push to any branch** → test release as a pre-release (tag `test-<run-number>`)
-- **Push of a tag `vX.Y.Z`** → regular release (tag `vX.Y.Z`, not a pre-release) with the APK attached
-
-```bash
-# adjust versionName in app/build.gradle.kts to match the tag, then:
-git tag v1.0.1
-git push origin v1.0.1
-```
-
-**Signed release:** once the following 4 repository secrets exist
-(GitHub → Settings → Secrets and variables → Actions), the release APK is signed with them:
-
-- `KEYSTORE_BASE64` – Base64-encoded PKCS12 keystore
-- `KEYSTORE_PASSWORD` – keystore password
-- `KEY_ALIAS` – e.g. `fosspdf`
-- `KEY_PASSWORD` – key password
-
-Create a keystore locally (PKCS12, suitable for Android signing):
-
-```bash
-keytool -genkeypair -v -keystore release.p12 -storetype PKCS12 -alias fosspdf \
-  -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=FOSS PDF"
-base64 -w0 release.p12   # macOS: base64 -i release.p12
-```
-
-Until the secrets are set, a debug-signed (installable) APK is published instead.
-
-## F-Droid
-
-Goal: inclusion in the official F-Droid catalog.
-
-Already prepared in this repo:
-
-- Store texts (EN/DE) and a 512px icon under `fastlane/metadata/android/` (F-Droid reads the fastlane structure from the app repo)
-- Draft of the fdroiddata metadata under `fdroid/metadata.yml`
-- Reproducible-build prerequisites: pinned versions, `dependenciesInfo` disabled (in `app/build.gradle.kts`)
-
-Procedure:
-
-1. First release is tagged: `v1.0.0` (commit `227d223dc0a24e238e16bcd2833f09ef787a4827`, versionName `1.0` / versionCode `9` in `app/build.gradle.kts`; `UpdateCheckMode: Tags ^v[0-9.]+$` ignores the `test-*` tags)
-2. Create a free account on [gitlab.com](https://gitlab.com), then fork [gitlab.com/fdroid/fdroiddata](https://gitlab.com/fdroid/fdroiddata)
-3. In the fork, add the file `metadata/dev.momro.fosspdf.yml` — the content is ready in `fdroid/metadata.yml` in this repo (tag commit hash already filled in)
-4. Open a merge request against `fdroid/fdroiddata` and set the label "New App"
-5. F-Droid builds the app from source and signs it with its own F-Droid key (our keystore is only for GitHub releases). After the merge, the app appears in the catalog after about 24–48 h; updates then run automatically via new `v*` tags
-
-Local check: `pip install fdroidserver` → `fdroid lint metadata/dev.momro.fosspdf.yml` (the fdroiddata CI lints and builds it automatically on the MR as well).
+Bug reports and feature ideas are welcome via [GitHub Issues](https://github.com/Momro/FOSS-PDF/issues). Pull requests are welcome as well.
 
 ## License
 
