@@ -1,0 +1,1 @@
+1.0: Pinch-Zoom und Verschieben; selektierbarer, kopierbarer PDF-Text (Seiten-Auswahlmodus); PDFs öffnen zuverlässig aus Dateimanagern und anderen Apps, unabhängig vom gemeldeten MIME-Typ; Seiten-Slider über der System-Gestenleiste; Such-/Auswahl-Markierungen in Blau; App-Version in der Top-Bar sichtbar.

@@ -1,0 +1,1 @@
+1.0: pinch-to-zoom and pan; selectable, copyable PDF text (in-page selection mode); PDFs open reliably from file managers and other apps regardless of reported MIME type; page slider above the system gesture bar; search/selection highlights in blue; app version shown in the top bar.
